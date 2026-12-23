@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Class 12 Chemistry learning and reaction practice lab">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>Chemistry Lab</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">⚗</div><div><b id="appName">Chemistry Lab</b><small id="tagline">Class 12 • Learn by doing</small></div></div>
+  <div class="head-actions"><button id="langBtn" class="ghost">हिंदी</button><button id="themeBtn" class="ghost" aria-label="Toggle theme">☼</button></div>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <button class="nav active" data-page="home">⌂ <span data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</span></button>
+  <button class="nav" data-page="library">▤ <span data-en="Chapter Library" data-hi="अध्याय लाइब्रेरी">Chapter Library</span></button>
+  <button class="nav" data-page="calculator">⚗ <span data-en="Reaction Lab" data-hi="रिएक्शन लैब">Reaction Lab</span></button>
+  <button class="nav" data-page="solver">✎ <span data-en="Manual Solver" data-hi="मैनुअल सॉल्वर">Manual Solver</span></button>
+  <button class="nav" data-page="practice">◎ <span data-en="Practice Arena" data-hi="अभ्यास क्षेत्र">Practice Arena</span></button>
+  <button class="nav" data-page="revision">▣ <span data-en="Revision & Mistakes" data-hi="रिवीजन और गलतियाँ">Revision & Mistakes</span></button>
+  <button class="nav" data-page="progress">▥ <span data-en="My Progress" data-hi="मेरी प्रगति">My Progress</span></button>
+  <div class="sidebar-note">OFFLINE READY <span id="onlineState">●</span></div>
+</aside>
+<main id="main">
+<section class="page show" id="home">
+  <div class="hero"><div><p class="eyebrow">YOUR PERSONAL CHEMISTRY WORKSPACE</p><h1 data-en="Understand reactions.<br>Master Chemistry." data-hi="रिएक्शन समझें।<br>केमिस्ट्री में महारत पाएं।">Understand reactions.<br>Master Chemistry.</h1><p class="muted" data-en="Learn concepts, identify reactions and practise until the logic becomes clear." data-hi="कॉन्सेप्ट सीखें, रिएक्शन पहचानें और तब तक अभ्यास करें जब तक तर्क स्पष्ट न हो जाए।">Learn concepts, identify reactions and practise until the logic becomes clear.</p><button class="primary" data-go="practice">Start practising →</button></div><div class="orb">⚛</div></div>
+  <div class="stats"><article class="stat"><span>📚</span><b id="chapterCount">10</b><small>Chapters</small></article><article class="stat"><span>⚗</span><b id="solvedCount">0</b><small>Attempts</small></article><article class="stat"><span>✓</span><b id="accuracy">0%</b><small>Accuracy</small></article><article class="stat"><span>↻</span><b id="mistakeCount">0</b><small>Review items</small></article></div>
+  <div class="section-head"><div><p class="eyebrow">QUICK ACCESS</p><h2>Choose your lab</h2></div></div>
+  <div class="quick-grid">
+   <button class="quick" data-go="calculator"><span>⚗</span><b>Reaction Lab</b><small>Balance and identify equations</small></button>
+   <button class="quick" data-go="solver"><span>✎</span><b>Manual Solver</b><small>Write your own answer</small></button>
+   <button class="quick" data-go="library"><span>▤</span><b>Chapter Library</b><small>Notes, concepts and reactions</small></button>
+   <button class="quick" data-go="practice"><span>◎</span><b>Practice Arena</b><small>Test your understanding</small></button>
+  </div>
+  <div class="notice"><b>Study note</b><p>Reaction prediction depends on reagents and conditions (temperature, solvent, catalyst, concentration). This app checks a curated Class 12 reaction set; it is a learning aid, not a substitute for your prescribed textbook or teacher.</p></div>
+</section>
+
+<section class="page" id="library"><div class="page-title"><p class="eyebrow">KNOWLEDGE BASE</p><h1>Chapter Library</h1><p class="muted">Class 12 Chemistry • chapter-wise quick reference</p></div><div class="library-layout"><div class="chapter-list" id="chapterList"></div><article class="panel chapter-detail" id="chapterDetail"><p class="muted">Select a chapter to explore its concepts and key reactions.</p></article></div></section>
+
+<section class="page" id="calculator"><div class="page-title"><p class="eyebrow">REACTION ENGINE</p><h1>Reaction Lab</h1><p class="muted">Balance equations, identify reaction patterns and inspect known transformations.</p></div>
+<div class="panel"><label for="equationInput">Chemical equation or reactants</label><textarea id="equationInput" rows="2" placeholder="Example: Fe + O2 -> Fe2O3"></textarea><div class="button-row"><button class="primary" id="balanceBtn">Balance equation</button><button class="secondary" id="identifyBtn">Identify reaction</button><button class="secondary" id="clearReaction">Clear</button></div><div id="reactionOutput" class="output empty">Your result and explanation will appear here.</div></div>
+<div class="panel"><h3>Try a known Class 12 reaction</h3><div class="preset-grid" id="presets"></div></div>
+<div class="notice"><b>Scope of the calculator</b><p>The balancing tool handles ordinary molecular equations with standard element formulas. It does not yet parse complex ionic equations, hydrates, nested parentheses or reaction mechanisms. Product prediction is based on the built-in verified examples, not unrestricted chemical AI.</p></div>
+</section>
+
+<section class="page" id="solver"><div class="page-title"><p class="eyebrow">ACTIVE RECALL</p><h1>Manual Reaction Solver</h1><p class="muted">Attempt the question before revealing the answer.</p></div>
+<div class="panel" id="solverCard"><div class="solver-meta"><span class="pill" id="solverChapter">Organic Chemistry</span><span id="solverNumber">Question 1</span></div><h2 id="solverQuestion">Loading question…</h2><p class="muted" id="solverHint"></p><label for="solverAnswer">Your answer (equation, product or reaction type)</label><textarea id="solverAnswer" rows="3" placeholder="Write your answer here…"></textarea><div class="button-row"><button class="primary" id="checkAnswer">Check my answer</button><button class="secondary" id="showHint">Show hint</button><button class="secondary" id="nextQuestion">Next question →</button></div><div id="solverFeedback" class="output empty">Your feedback will appear here.</div></div></section>
+
+<section class="page" id="practice"><div class="page-title"><p class="eyebrow">TRAINING MODE</p><h1>Practice Arena</h1><p class="muted">Short questions to strengthen concepts and reaction recognition.</p></div><div class="panel"><div class="solver-meta"><span class="pill">Quick quiz</span><span id="quizProgress">Question 1 / 10</span></div><div class="progressbar"><i id="quizBar"></i></div><h2 id="quizQuestion"></h2><div id="quizOptions" class="option-list"></div><div id="quizFeedback" class="output empty">Choose an answer to receive feedback.</div><div class="button-row"><button class="primary" id="quizNext" disabled>Next question →</button><button class="secondary" id="quizRestart">Restart quiz</button></div></div></section>
+
+<section class="page" id="revision"><div class="page-title"><p class="eyebrow">LEARN FROM ERRORS</p><h1>Revision & Mistakes</h1><p class="muted">Revisit questions you answered incorrectly.</p></div><div class="panel"><div class="section-head"><h2>Review queue</h2><button class="secondary" id="clearMistakes">Clear history</button></div><div id="mistakeList" class="mistake-list"></div></div></section>
+
+<section class="page" id="progress"><div class="page-title"><p class="eyebrow">YOUR LEARNING RECORD</p><h1>My Progress</h1><p class="muted">Your practice history is saved on this device.</p></div><div class="stats"><article class="stat"><span>⚗</span><b id="pAttempts">0</b><small>Total attempts</small></article><article class="stat"><span>✓</span><b id="pCorrect">0</b><small>Correct</small></article><article class="stat"><span>×</span><b id="pWrong">0</b><small>Incorrect</small></article><article class="stat"><span>★</span><b id="pAccuracy">0%</b><small>Accuracy</small></article></div><div class="panel"><h2>Chapter coverage</h2><div id="chapterProgress"></div></div><div class="panel"><h2>Data management</h2><p class="muted">Export your progress as a JSON backup or restore it on this device.</p><div class="button-row"><button class="primary" id="exportData">Export backup</button><label class="secondary file-button">Import backup<input id="importData" type="file" accept="application/json"></label><button class="danger" id="resetData">Reset all progress</button></div></div></section>
+<footer>CHEMISTRY LAB <span>Built for Class 12 learning • Always verify with your syllabus</span></footer>
+</main></div>
+<script src="app.js"></script>
+</body></html>
